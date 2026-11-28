@@ -58,8 +58,11 @@ frente al 20,7 % de S&P Global; Chile 2024: 5.642 GWh, igual que Ember).
 - Entrenamiento 2022-2024, validación fuera de muestra en 2025 (MAE).
 - Se elige el modelo más simple cuyo MAE no supere en más de un 5 % al mejor (parsimonia).
 - Proyección a 36 meses con intervalo del 80 %. LCOE con tendencia log-lineal.
-- Contraste con lo real de 2026 (Brasil, ene-oct): el vertimiento se proyecta bien; el
-  precio acierta la media pero no el perfil mensual, que depende de la hidrología.
+- Contraste con lo real de 2026:
+    - Brasil (ene-oct): el vertimiento se proyecta bien; el precio acierta la media pero no el
+      perfil mensual, que depende de la hidrología.
+    - Chile (ene-abr): el modelo fue optimista con la eólica (40 USD/MWh capturados frente a 66
+      proyectados): las baterías bajan el precio nocturno, algo que la historia no anticipaba.
 
 ## Limitaciones
 
@@ -75,6 +78,7 @@ app.py                  punto de entrada (local y Render)
 src/config.py           rutas, países, tecnologías y colores
 src/data.py             carga de los CSV procesados
 src/indicators.py       ratio de captura, LCOE efectivo y margen
+src/annual.py           indicadores anuales ponderados por energía
 src/lcoe.py             LCOE anual de IRENA
 src/model.py            selección de modelo, validación y proyección
 src/figures.py          gráficos Plotly
@@ -85,6 +89,7 @@ scripts/                construcción del dataset, del modelo y del contraste 20
 data/processed/         CSV que lee la app
 data/external/          archivos descargados a mano y previsiones de terceros
 assets/style.css        estilos
+tests/                  tests de los cálculos y del modelo (pytest)
 ```
 
 ## Cómo ejecutar
